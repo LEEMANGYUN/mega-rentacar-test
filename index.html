@@ -1801,6 +1801,8 @@ video {
     .detail-top { position: sticky; top: 0; z-index: 1; padding: 6px 12px; background: rgba(11, 14, 13, 0.96); border-bottom: 1px solid rgba(200, 169, 110, 0.16); }
     .detail-top button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 8px; font-size: calc(15px * var(--t, 1)); font-weight: 500; color: #E2C996; }
     .detail-top span { font-size: calc(24px * var(--t, 1)); line-height: 1; padding-bottom: 4px; }
+    .detail-top { display: flex; align-items: center; justify-content: space-between; }
+    .swipe-hint { padding-right: 8px; font-size: calc(12.5px * var(--t, 1)); color: rgba(247, 245, 240, 0.62); }
     .detail-body { padding: 20px 20px 110px; }
     .detail-body .en { font-family: "Cormorant Garamond", serif; font-size: calc(13px * var(--t, 1)); letter-spacing: 0.18em; text-transform: uppercase; color: #C8A96E; }
     .detail-body h2 { margin: 2px 0 8px; font-size: calc(23px * var(--t, 1)); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: #F7F5F0; }
@@ -1965,6 +1967,7 @@ video {
       .detail-body h3 { font-size: 19px; }
       .detail-body .intro, .detail-body li { font-size: 17px; }
       .detail-top { padding: 6px 24px; }
+      .swipe-hint { display: none; }
       .detail-note { font-size: 15px; }
       #quoteModal { align-items: center; }
       .quote-sheet { max-width: 560px; max-height: 90vh; border: 1px solid rgba(200, 169, 110, 0.3); border-radius: 24px; }
@@ -2345,7 +2348,7 @@ video {
     ============================================================ -->
     <div id="detail" class="detail" role="region" aria-labelledby="detailTitle" hidden>
       <div class="detail-panel">
-        <div class="detail-top"><button type="button" id="detailBack"><span aria-hidden="true">‹</span> 뒤로</button></div>
+        <div class="detail-top"><button type="button" id="detailBack"><span aria-hidden="true">‹</span> 뒤로</button><p class="swipe-hint">오른쪽으로 밀어도 돌아갑니다</p></div>
         <div id="detailBody" class="detail-body"></div>
       </div>
     </div>
@@ -2583,10 +2586,27 @@ video {
     }, 250);
 
     [...heroCars, fleetPhoto].forEach(img => img.addEventListener('click', () => {
-      document.getElementById('photoBig').src = img.src;
-      photoView.classList.remove('hidden');
+      openPhoto(img.src);
     }));
-    photoView.addEventListener('click', () => photoView.classList.add('hidden'));
+    // 큰 사진: 누르거나 밀거나 휴대폰의 뒤로 가기를 하면 사진만 닫히고 보던 자리로 돌아간다
+    function openPhoto(src) {
+      document.getElementById('photoBig').src = src;
+      photoView.classList.remove('hidden');
+      try { history.pushState({ photo: true, detail: !detail.hidden }, ''); } catch (e) { /* 기록을 쓸 수 없는 곳 */ }
+    }
+    function closePhoto() {
+      if (photoView.classList.contains('hidden')) return;
+      photoView.classList.add('hidden');
+      if (history.state?.photo) history.back();
+    }
+    photoView.addEventListener('click', closePhoto);
+    let photoFrom = null;
+    photoView.addEventListener('touchstart', (e) => { photoFrom = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    photoView.addEventListener('touchend', (e) => {
+      const to = e.changedTouches[0];
+      if (photoFrom && Math.hypot(to.clientX - photoFrom.clientX, to.clientY - photoFrom.clientY) > 60) { e.preventDefault(); closePhoto(); }
+      photoFrom = null;
+    });
 
     // [수정 포인트] 옆으로 넘겨 보는 사진. at은 세로로 자를 때 보일 위치(왼쪽 0% ~ 오른쪽 100%)
     const galleryData = [
@@ -2607,8 +2627,7 @@ video {
     gallery.addEventListener('click', (e) => {
       const button = e.target.closest('button');
       if (!button) return;
-      document.getElementById('photoBig').src = button.querySelector('img').src;
-      photoView.classList.remove('hidden');
+      openPhoto(button.querySelector('img').src);
     });
 
     // 초기 태그 렌더링
@@ -2719,6 +2738,7 @@ video {
         + `<h3>상담 때 안내해 드립니다</h3><p class="intro">${d.help}</p>`
         + (d.note ? `<p class="detail-note">${d.note}</p>` : '');
       detail.classList.remove('closing');
+      detail.firstElementChild.style.transform = '';
       detail.hidden = false;
       detail.firstElementChild.scrollTop = 0;
       document.documentElement.style.overflow = 'hidden';
@@ -2747,17 +2767,42 @@ video {
     });
     document.querySelectorAll('.hero-more').forEach(b => b.addEventListener('click', () => openDetail(b)));
     document.getElementById('detailBack').addEventListener('click', closeDetail);
+    // 설명 화면을 오른쪽으로 밀면 닫히고 보던 자리로 돌아간다. 맨 왼쪽 끝은 휴대폰의 뒤로 가기가 쓰므로 비워 둔다
+    const detailPanel = detail.firstElementChild;
+    let swipe = null;
+    detailPanel.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      swipe = e.touches.length === 1 && t.clientX > 24 ? { x: t.clientX, y: t.clientY, on: false, dx: 0 } : null;
+      if (!swipe) detailPanel.style.transform = '';
+    }, { passive: true });
+    detailPanel.addEventListener('touchmove', (e) => {
+      if (!swipe) return;
+      const dx = e.touches[0].clientX - swipe.x, dy = Math.abs(e.touches[0].clientY - swipe.y);
+      if (!swipe.on) {
+        if (dy > 10 && dy >= dx) { swipe = null; return; } // 위아래로 읽는 중
+        if (dx < 14 || dx < dy * 1.5) return;
+        swipe.on = true;
+      }
+      e.preventDefault();
+      swipe.dx = Math.max(0, dx);
+      detailPanel.style.transform = `translateX(${swipe.dx}px)`;
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(type => detailPanel.addEventListener(type, () => {
+      if (swipe?.on && swipe.dx > 80 && type === 'touchend') closeDetail();
+      else detailPanel.style.transform = '';
+      swipe = null;
+    }));
     detailBody.addEventListener('click', (e) => {
       const button = e.target.closest('.detail-photos button');
       if (!button) return;
-      document.getElementById('photoBig').src = button.querySelector('img').src;
-      photoView.classList.remove('hidden');
+      openPhoto(button.querySelector('img').src);
     });
     window.addEventListener('popstate', (e) => {
       if (!e.state?.quote) hideQuote();
-      if (!e.state?.detail) { photoView.classList.add('hidden'); hideDetail(); }
+      if (!e.state?.photo) photoView.classList.add('hidden');
+      if (!e.state?.detail) hideDetail();
     });
-    if (history.state?.detail || history.state?.quote) history.replaceState(null, ''); // 설명 화면에서 새로 고친 경우
+    if (history.state?.detail || history.state?.quote || history.state?.photo) history.replaceState(null, ''); // 설명 화면에서 새로 고친 경우
 
     // 3. 빠른 견적 문의 모달 열기/닫기
     const quoteModal = document.getElementById('quoteModal');
@@ -2932,7 +2977,7 @@ video {
     detail.addEventListener('click', (e) => { if (e.target === detail) closeDetail(); });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (!photoView.classList.contains('hidden')) photoView.classList.add('hidden');
+      if (!photoView.classList.contains('hidden')) closePhoto();
       else if (!quoteModal.classList.contains('hidden')) closeQuoteModal();
       else if (!detail.hidden) closeDetail();
     });
