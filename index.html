@@ -1793,7 +1793,7 @@ video {
     /* 렌트 설명 화면: 오른쪽에서 밀려 나온다 */
     .detail { position: fixed; inset: 0; z-index: 40; width: 100%; max-width: 430px; margin: 0 auto; overflow: hidden; }
     .detail[hidden] { display: none; }
-    .detail-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; background: #0B0E0D; animation: detailIn .28s cubic-bezier(0.22, 1, 0.36, 1); word-break: keep-all; }
+    .detail-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: #0B0E0D; animation: detailIn .28s cubic-bezier(0.22, 1, 0.36, 1); word-break: keep-all; }
     .detail.closing .detail-panel { animation: detailOut .18s ease-in forwards; }
     @keyframes detailIn { from { transform: translateX(100%); } }
     @keyframes detailOut { to { transform: translateX(100%); } }
@@ -1801,6 +1801,7 @@ video {
     .detail-top { position: sticky; top: 0; z-index: 1; padding: 6px 12px; background: rgba(11, 14, 13, 0.96); border-bottom: 1px solid rgba(200, 169, 110, 0.16); }
     .detail-top button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 8px; font-size: calc(15px * var(--t, 1)); font-weight: 500; color: #E2C996; }
     .detail-top span { font-size: calc(24px * var(--t, 1)); line-height: 1; padding-bottom: 4px; }
+    #photoView { touch-action: none; }
     .detail-top { display: flex; align-items: center; justify-content: space-between; }
     .swipe-hint { padding-right: 8px; font-size: calc(12.5px * var(--t, 1)); color: rgba(247, 245, 240, 0.62); }
     .detail-body { padding: 20px 20px 110px; }
@@ -2767,12 +2768,13 @@ video {
     });
     document.querySelectorAll('.hero-more').forEach(b => b.addEventListener('click', () => openDetail(b)));
     document.getElementById('detailBack').addEventListener('click', closeDetail);
-    // 설명 화면을 오른쪽으로 밀면 닫히고 보던 자리로 돌아간다. 맨 왼쪽 끝은 휴대폰의 뒤로 가기가 쓰므로 비워 둔다
+    // 설명 화면을 오른쪽으로 밀면 닫히고 보던 자리로 돌아간다. 아이폰은 맨 왼쪽 끝을 휴대폰의 뒤로 가기가 쓰므로 비워 둔다
     const detailPanel = detail.firstElementChild;
+    const swipeEdge = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 24 : -1;
     let swipe = null;
     detailPanel.addEventListener('touchstart', (e) => {
       const t = e.touches[0];
-      swipe = e.touches.length === 1 && t.clientX > 24 ? { x: t.clientX, y: t.clientY, on: false, dx: 0 } : null;
+      swipe = e.touches.length === 1 && t.clientX > swipeEdge ? { x: t.clientX, y: t.clientY, on: false, dx: 0, at: Date.now() } : null;
       if (!swipe) detailPanel.style.transform = '';
     }, { passive: true });
     detailPanel.addEventListener('touchmove', (e) => {
@@ -2780,7 +2782,7 @@ video {
       const dx = e.touches[0].clientX - swipe.x, dy = Math.abs(e.touches[0].clientY - swipe.y);
       if (!swipe.on) {
         if (dy > 10 && dy >= dx) { swipe = null; return; } // 위아래로 읽는 중
-        if (dx < 14 || dx < dy * 1.5) return;
+        if (dx < 8 || dx < dy) return;
         swipe.on = true;
       }
       e.preventDefault();
@@ -2788,7 +2790,8 @@ video {
       detailPanel.style.transform = `translateX(${swipe.dx}px)`;
     }, { passive: false });
     ['touchend', 'touchcancel'].forEach(type => detailPanel.addEventListener(type, () => {
-      if (swipe?.on && swipe.dx > 80 && type === 'touchend') closeDetail();
+      const quick = swipe && Date.now() - swipe.at < 300; // 짧고 빠르게 튕긴 경우
+      if (swipe?.on && swipe.dx > (quick ? 35 : 70) && type === 'touchend') closeDetail();
       else detailPanel.style.transform = '';
       swipe = null;
     }));
