@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>메가렌터카 시험용</title>
+  <meta property="og:title" content="메가렌터카 시험용" />
+  <meta property="og:description" content="시험용 홈페이지" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/test.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/test.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/test.png" />
 
   <!-- 정식 공개할 때 아래 noindex 줄을 지워야 검색에 나옵니다 -->
   <meta name="robots" content="noindex" />
@@ -1815,6 +1822,18 @@ video {
     .detail-photos button { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; border: 1px solid rgba(200, 169, 110, 0.28); }
     .detail-photos button:first-child:nth-last-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; } /* 사진이 홀수면 첫 장을 넓게 */
     .detail-photos img { width: 100%; height: 100%; object-fit: cover; }
+    .vip-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+    .vip-tabs button { min-height: 48px; padding: 6px; border: 1px solid rgba(200, 169, 110, 0.4); border-radius: 12px; font-size: calc(15px * var(--t, 1)); letter-spacing: -0.02em; white-space: nowrap; color: #F7F5F0; }
+    .vip-tabs button[aria-pressed=true] { background: #C8A96E; border-color: #C8A96E; font-weight: 600; color: #0B0E0D; }
+    .vip-intro { margin-bottom: 14px; }
+    .detail-body b { font-weight: 600; color: #F7F5F0; }
+    .detail-body h3 small { margin-left: 6px; padding: 2px 8px; border: 1px solid rgba(200, 169, 110, 0.4); border-radius: 99px; font-size: calc(12px * var(--t, 1)); font-weight: 400; color: rgba(247, 245, 240, 0.75); }
+    .detail-body h3 + .vip-rule { margin-top: 0; }
+    .vip-day div { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(200, 169, 110, 0.14); font-size: calc(14px * var(--t, 1)); line-height: 1.55; }
+    .vip-day dt { flex: none; width: calc(48px * var(--t, 1)); font-weight: 600; color: #E2C996; white-space: nowrap; }
+    .vip-day dd { margin: 0; color: rgba(247, 245, 240, 0.88); }
+    .golf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quote-form #golfMore[hidden] { display: none; }
     .detail-body h3 { margin: 24px 0 8px; font-size: calc(15.5px * var(--t, 1)); font-weight: 600; color: #E2C996; }
     .detail-body li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(200, 169, 110, 0.14); font-size: calc(14px * var(--t, 1)); line-height: 1.55; color: rgba(247, 245, 240, 0.88); }
     .detail-body li::before { content: "·"; flex: none; color: #C8A96E; font-weight: 700; }
@@ -1969,7 +1988,9 @@ video {
       .detail-body { padding: 28px 36px 60px; }
       .detail-body h2 { font-size: 30px; }
       .detail-body h3 { font-size: 19px; }
-      .detail-body .intro, .detail-body li { font-size: 17px; }
+      .detail-body .intro, .detail-body li, .vip-day div, .vip-tabs button { font-size: 17px; }
+      .vip-tabs button:hover { border-color: #E2C996; }
+      .vip-day dt { width: 62px; }
       .detail-top { padding: 6px 24px; }
       .swipe-hint { display: none; }
       .detail-note { font-size: 15px; }
@@ -2393,6 +2414,15 @@ video {
             <label class="check"><input type="checkbox" id="endUnknown" name="endUnknown" />아직 몰라요</label>
           </div>
           <p id="quoteDays" class="days" aria-live="polite"></p>
+          <!-- 골프 라운딩에서 열었을 때만 나오는 칸 -->
+          <div id="golfMore" hidden>
+            <div class="field"><label for="golfCourse">골프장 이름</label><input type="text" id="golfCourse" name="golfCourse" /></div>
+            <div class="field"><label for="golfTee">티오프 시간</label><input type="time" id="golfTee" name="golfTee" /></div>
+            <div class="golf-two">
+              <div class="field"><label for="golfPeople">타는 인원</label><select id="golfPeople" name="golfPeople"><option value="">고르기</option><option>1명</option><option>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option><option>7명</option><option>8명</option><option>9명</option><option>10명</option><option>11명</option><option>12명</option><option>13명</option><option>14명</option></select></div>
+              <div class="field"><label for="golfBags">골프백 수</label><select id="golfBags" name="golfBags"><option value="">고르기</option><option>1개</option><option>2개</option><option>3개</option><option>4개</option><option>5개</option><option>6개</option><option>7개</option><option>8개</option><option>9개</option><option>10개</option><option>11개</option><option>12개</option><option>13개</option><option>14개</option></select></div>
+            </div>
+          </div>
           <fieldset class="field">
             <legend>차 크기</legend>
             <div class="chips three"><label><input type="radio" name="size" value="경차" required /><span>경차</span></label><label><input type="radio" name="size" value="중형" required /><span>중형</span></label><label><input type="radio" name="size" value="SUV" required /><span>SUV</span></label><label><input type="radio" name="size" value="승합" required /><span>승합</span></label><label><input type="radio" name="size" value="고급·의전" required /><span>고급·의전</span></label><label><input type="radio" name="size" value="추천받기" required /><span>추천받기</span></label></div>
@@ -2726,15 +2756,50 @@ video {
         tips: ['필요한 대수와 차종', '이용할 기간', '회사 이름과 차를 받을 곳'],
         help: '견적서, 세금계산서, 정비와 대차 조건을 안내합니다.'
       },
+      // [수정 포인트] 의전·행사는 네 가지로 나눠 보여 준다. 일정과 요금 항목은 예시이므로 실제 내용으로 바꿔 주세요
       driver: {
-        en: 'VIP Chauffeur', short: '의전·행사', size: '고급·의전', title: 'VIP 의전·행사',
-        intro: '중요한 날, 차와 기사님을 함께 준비합니다.',
-        photos: [{ photo: 'images/car-g90.jpg', name: '제네시스 G90' }, { photo: 'images/car-alphard.jpg', name: '토요타 알파드' }, { photo: 'images/car-escalade.jpg', name: '캐딜락 에스컬레이드' }, { photo: 'images/car-escalade-roof.jpg', name: '에스컬레이드 유리 천장', at: '100%' }, { photo: 'images/car-sprinter.jpg', name: '벤츠 스프린터' }],
-        good: ['본인 결혼식', '외국인 손님을 모실 때', '65세 이상 어르신의 나들이', '11~15인승으로 떠나는 단체 관광'],
-        steps: ['날짜, 인원, 이동할 곳을 알려 주세요.', '기사님 동행이 가능한지 먼저 확인합니다.', '일정에 맞는 차와 비용을 안내해 드립니다.'],
-        tips: ['이용하는 날과 시간', '타는 인원과 이동할 곳', '차를 빌리는 분이 누구인지'],
-        help: '기본 시간, 초과 요금, 기사 비용, 기름값, 통행료, 주차비를 나눠서 안내합니다.',
-        note: '기사님 동행은 법에서 정한 경우에만 가능합니다. 해당하는지 모르셔도 괜찮습니다. 상담 때 먼저 확인해 드립니다.'
+        en: 'VIP Chauffeur', title: 'VIP 의전·행사',
+        intro: '중요한 날, 차와 기사님을 함께 준비합니다. 어떤 일정인지 골라 주세요.',
+        fee: ['<b>기본 요금</b> 차 대여료, 기사님 비용, 정해진 기본 시간', '<b>따로 내는 것</b> 초과 시간, 기름값, 통행료, 주차비'],
+        others: '빌리는 분이 65세 이상이거나 등록 장애인인 경우, 국가나 지방자치단체인 경우에도 기사님 동행이 가능합니다.',
+        kinds: {
+          golf: {
+            tab: '골프 라운딩', short: '골프 라운딩', size: '승합', golf: true,
+            intro: '새벽 출발부터 라운딩 뒤 식사와 귀가까지, 일행이 한 차로 편하게 다녀옵니다.',
+            photos: [{ photo: 'images/car-sprinter.jpg', name: '벤츠 스프린터' }, { photo: 'images/car-sprinter2.jpg', name: '벤츠 스프린터' }],
+            car: '<b>벤츠 스프린터</b> 일행과 골프백을 함께 싣기 좋습니다. 인원과 골프백 수를 알려 주시면 모두 실리는지 먼저 확인해 드립니다.',
+            day: [['05:30', '약속한 곳에서 출발'], ['07:00', '골프장 도착, 골프백 내리기'], ['12:30', '라운딩을 마치고 식사 장소로'], ['15:30', '댁이나 회사 앞 도착']],
+            rule: '11~15인승 승합차를 6시간 이상 빌리는 관광 일정이면 기사님 동행이 가능합니다. 골프 일정이 해당하는지는 상담 때 먼저 확인해 드립니다.',
+            tips: ['골프장 이름과 티오프 시간', '타는 인원과 골프백 수', '출발하는 곳, 식사 장소에 들르는지']
+          },
+          wedding: {
+            tab: '결혼식', short: '결혼식 의전', size: '고급·의전',
+            intro: '준비하는 아침부터 예식이 끝난 뒤까지, 두 분의 하루를 품격 있게 모십니다.',
+            photos: [{ photo: 'images/car-g90.jpg', name: '제네시스 G90' }, { photo: 'images/car-g90-side.jpg', name: '제네시스 G90 옆모습' }, { photo: 'images/car-escalade.jpg', name: '캐딜락 에스컬레이드' }],
+            car: '<b>제네시스 G90</b> 차분하고 격식 있는 예식에 어울립니다.<br><b>캐딜락 에스컬레이드</b> 넓은 실내라 드레스를 입고 타기 편합니다.',
+            day: [['08:00', '댁에서 미용실로'], ['11:00', '미용실에서 예식장으로'], ['14:30', '예식을 마치고 출발'], ['16:00', '호텔이나 공항 도착']],
+            rule: '본인의 결혼식에 본인이 직접 타고, 배기량 3,000cc 이상 승용차를 빌리면 기사님 동행이 가능합니다.',
+            tips: ['예식 날짜와 시간', '미용실과 예식장 위치', '예식 뒤에 가실 곳']
+          },
+          airport: {
+            tab: '공항·외국인', short: '공항·외국인 의전', size: '고급·의전',
+            intro: '한국을 찾은 외국인 고객을 공항에서부터 호텔과 회의장까지 모십니다.',
+            photos: [{ photo: 'images/car-alphard.jpg', name: '토요타 알파드' }, { photo: 'images/car-escalade.jpg', name: '캐딜락 에스컬레이드' }, { photo: 'images/car-escalade-roof.jpg', name: '에스컬레이드 유리 천장', at: '100%' }],
+            car: '<b>토요타 알파드</b> 타고 내리기 편해 공항 마중에 좋습니다.<br><b>벤츠 스프린터</b> 일행과 짐이 많을 때 알맞습니다.',
+            day: [['도착 전', '비행기 도착 시간 확인'], ['도착', '공항에서 맞이하고 짐 싣기'], ['이동', '호텔, 회의장, 식사 장소로'], ['출국', '비행기 시간에 맞춰 공항으로']],
+            rule: '차를 빌리는 분이 외국인이면 기사님 동행이 가능합니다. 회사 이름으로 빌리는 경우는 조건이 다르니 상담 때 확인해 드립니다.',
+            tips: ['비행기 편명과 도착 시간', '타는 인원과 짐의 수', '빌리는 분이 외국인인지']
+          },
+          corp: {
+            tab: '법인 의전', short: '법인 의전', size: '고급·의전', open: true,
+            intro: '임원 이동과 중요한 손님맞이를 위해 회사 전용 차와 기사님을 준비합니다.',
+            photos: [{ photo: 'images/car-g90-side.jpg', name: '제네시스 G90 옆모습' }, { photo: 'images/car-alphard.jpg', name: '토요타 알파드' }, { photo: 'images/car-escalade.jpg', name: '캐딜락 에스컬레이드' }],
+            car: '<b>제네시스 G90</b> 임원 이동과 격식 있는 자리에 어울립니다.<br><b>토요타 알파드</b> 여러 분이 함께 타고 이동하기 좋습니다.',
+            day: [['08:00', '댁에서 회사로'], ['10:30', '거래처와 행사장으로'], ['18:00', '저녁 자리로 이동'], ['21:00', '댁 앞 도착']],
+            rule: '법인이 차를 6개월 이상 빌리면 기사님 동행이 가능합니다. 기간이 더 짧으면 차만 빌려 회사 직원분이 운전하실 수 있습니다.',
+            tips: ['필요한 기간과 대수', '주로 다니는 곳과 시간', '원하는 차종']
+          }
+        }
       },
       accident: {
         en: 'Insurance', short: '사고대차', open: true, title: '든든한 사고대차',
@@ -2755,12 +2820,37 @@ video {
     const detailList = (title, items, tag = 'ul') =>
       items ? `<h3>${title}</h3><${tag}>${items.map(t => `<li><span>${t}</span></li>`).join('')}</${tag}>` : '';
 
+    // 의전·행사: 위의 네 단추로 내용을 바꾼다
+    let vipKind = 'golf';
+    const detailPhotos = (photos) => `<div class="detail-photos">${photos.map(p => `<button type="button" aria-label="${p.name} 사진 크게 보기"><img src="${photoSrc(p.photo)}" alt="" style="object-position:50% ${p.at || '50%'}" /></button>`).join('')}</div>`;
+    const kindNow = () => detail.hidden ? null : detailData[detailKind].kinds?.[vipKind] || detailData[detailKind];
+    function showVip(key) {
+      vipKind = key;
+      const d = detailData.driver, k = d.kinds[key];
+      detailBody.innerHTML = `<p class="en">${d.en}</p><h2 id="detailTitle">${d.title}</h2><p class="intro">${d.intro}</p>`
+        + `<div class="vip-tabs" role="group" aria-label="의전 종류">${Object.entries(d.kinds).map(([id, v]) => `<button type="button" data-vip="${id}" aria-pressed="${id === key}">${v.tab}</button>`).join('')}</div>`
+        + `<p class="intro vip-intro">${k.intro}</p>` + detailPhotos(k.photos)
+        + `<h3>추천하는 차</h3><p class="intro">${k.car}</p>`
+        + `<h3>하루 일정 <small>예시</small></h3><dl class="vip-day">${k.day.map(([t, w]) => `<div><dt>${t}</dt><dd>${w}</dd></div>`).join('')}</dl>`
+        + `<h3>기사님 동행 조건</h3><p class="detail-note vip-rule">${k.rule}</p>`
+        + `<h3>요금 안내 <small>예시</small></h3><ul>${d.fee.map(t => `<li><span>${t}</span></li>`).join('')}</ul>`
+        + detailList('상담 때 알려 주세요', k.tips)
+        + `<p class="detail-note">${d.others} 해당하는지 모르셔도 괜찮습니다. 상담 때 먼저 확인해 드립니다.</p>`;
+    }
+    detailBody.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-vip]');
+      if (!tab) return;
+      showVip(tab.dataset.vip);
+      detailBody.querySelector(`[data-vip="${vipKind}"]`).focus({ preventScroll: true });
+    });
+
     function openDetail(card) {
       if (!detail.hidden) return;
       detailCard = card;
       detailKind = card.dataset.kind;
       const d = detailData[detailKind];
-      detailBody.innerHTML = `<p class="en">${d.en}</p><h2 id="detailTitle">${d.title}</h2><p class="intro">${d.intro}</p>`
+      if (d.kinds) showVip('golf');
+      else detailBody.innerHTML = `<p class="en">${d.en}</p><h2 id="detailTitle">${d.title}</h2><p class="intro">${d.intro}</p>`
         + (d.photos ? `<div class="detail-photos">${d.photos.map(p => `<button type="button" aria-label="${p.name} 사진 크게 보기"><img src="${photoSrc(p.photo)}" alt="" style="object-position:50% ${p.at || '50%'}" /></button>`).join('')}</div>` : '')
         + detailList('이런 때 좋습니다', d.good)
         + detailList(d.stepsTitle || '이렇게 진행됩니다', d.steps, 'ol')
@@ -2841,10 +2931,11 @@ video {
     const quoteModal = document.getElementById('quoteModal');
     function openQuoteModal() {
       // 설명 화면에서 열면 어떤 렌트인지 제목에 적고 희망 차종도 맞춰 둔다
-      const kind = detail.hidden ? null : detailData[detailKind];
+      const kind = kindNow();
       document.getElementById('quoteTitle').textContent = kind ? `${kind.short} 견적 문의` : '빠른 견적 문의';
       if (kind !== quoteKind) {
         quoteKind = kind;
+        golfTimes(!!kind?.golf);
         if (kind?.size) quoteForm.querySelector(`[name=size][value="${kind.size}"]`).checked = true;
         quoteForm.endUnknown.checked = !!kind?.open;
       }
@@ -2869,6 +2960,14 @@ video {
     // 견적 창 안의 날짜와 받는 곳
     const quoteForm = document.getElementById('quoteForm');
     let quoteKind = null;
+    // 골프: 묻는 칸을 더 보여 주고, 아직 손대지 않은 시간은 새벽 출발, 같은 날 반납으로 맞춘다
+    function golfTimes(on) {
+      const f = quoteForm;
+      document.getElementById('golfMore').hidden = !on;
+      const is = (h1, h2, n) => f.startHour.value === h1 && f.endHour.value === h2 && f.endDay.value === addDay(f.startDay.value, n);
+      if (on && is('10', '10', 1)) { f.startHour.value = '5'; f.endHour.value = '17'; f.endDay.value = f.startDay.value; }
+      else if (!on && is('5', '17', 0)) { f.startHour.value = '10'; f.endHour.value = '10'; f.endDay.value = addDay(f.startDay.value, 1); }
+    }
     const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const addDay = (text, n) => { const d = new Date(`${text}T00:00`); d.setDate(d.getDate() + n); return ymd(d); };
     function resetQuote() {
@@ -2878,6 +2977,7 @@ video {
       quoteForm.startDay.value = addDay(today, 1);
       quoteForm.endDay.value = addDay(today, 2);
       quoteKind = null;
+      golfTimes(false);
       updateQuote();
     }
     function updateQuote() {
@@ -2923,6 +3023,7 @@ video {
         '[메가렌터카 견적 요청]',
         quoteKind && `종류: ${quoteKind.short}`,
         `일정: ${document.getElementById('quoteDays').textContent.replace(/\n/g, ' ')}`,
+        ...(quoteKind?.golf ? [['골프장', f.golfCourse.value.trim()], ['티오프', f.golfTee.value], ['인원', f.golfPeople.value], ['골프백', f.golfBags.value]].filter(x => x[1]).map(x => x.join(': ')) : []),
         `차 크기: ${f.size.value}`,
         `받는 곳: ${f.place.value === '다른 곳' ? f.placeText.value.trim() : f.place.value}`,
         `이름: ${f.elements.name.value.trim()}`,
@@ -2982,7 +3083,7 @@ video {
       sms: '문자 받을 번호를 넣으면 연결됩니다.',
       kakao: '카카오톡 채널 주소를 넣으면 연결됩니다.'
     };
-    const smsText = () => `[메가렌터카 상담]\n종류: ${detail.hidden ? '' : detailData[detailKind].short}\n빌리는 날:\n반납하는 날:\n원하는 차 또는 인원:\n차 받을 곳:`;
+    const smsText = () => `[메가렌터카 상담]\n종류: ${kindNow()?.short || ''}\n빌리는 날:\n반납하는 날:\n원하는 차 또는 인원:\n차 받을 곳:`;
     const smsLink = (text) => `sms:${CONTACT.sms}?&body=${encodeURIComponent(text)}`;
     const contactLink = {
       phone: () => `tel:${CONTACT.phone}`,
@@ -3014,6 +3115,9 @@ video {
       else if (!quoteModal.classList.contains('hidden')) closeQuoteModal();
       else if (!detail.hidden) closeDetail();
     });
+
+    // 주소 끝에 #vip을 붙이면 의전·행사 설명이 바로 열린다
+    if (location.hash === '#vip') openDetail(document.querySelector('.service-card[data-kind=driver]'));
 
     // 5. 토스트 메시지 표시 함수
     let toastTimer;
