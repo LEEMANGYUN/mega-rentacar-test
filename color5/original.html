@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>메가렌터카 색상 고르기</title>
-  <meta property="og:title" content="메가렌터카 색상 고르기" />
+  <title>메가렌터카 뒤로 밀기</title>
+  <meta property="og:title" content="메가렌터카 뒤로 밀기" />
   <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/back.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/back.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/back.png" />
 
   <!-- 정식 공개할 때 아래 noindex 줄을 지워야 검색에 나옵니다 -->
   <meta name="robots" content="noindex" />
@@ -1911,7 +1911,13 @@ video {
     .colors .mini { gap: 4px; }
     .colors .mini i:nth-child(n + 3) { display: none; }
   }
-  </style>
+    /* 원안에서 새 틀로 돌아가는 단추. 휴대폰에만 보인다 */
+  .to-new { margin-right: 8px; margin-left: auto; background: transparent; color: inherit; }
+  .to-new::after { display: none; }
+  header > a { white-space: nowrap; }
+  @media (max-width: 359px) { header > a span + span { display: none; } }
+  @media (min-width: 1024px) { .to-new { display: none; } }
+</style>
 </head>
 <body>
   <!-- 차량 사진을 파일 안에 넣어 둔 것 -->
@@ -1944,6 +1950,7 @@ video {
         <span class="font-serifDisplay text-2xl font-bold tracking-wider text-champagne leading-none">MEGA</span>
         <span class="text-[11px] font-medium tracking-[0.14em] text-ivory/85">메가렌터카</span>
       </a>
+      <button class="color-open to-new" id="toNew" type="button">‹ 새 화면</button>
       <button class="color-open" id="colorOpen" type="button" aria-expanded="false" aria-controls="colors">색상</button>
     </header>
     <div class="colors" id="colors" role="group" aria-label="색상 고르기"></div>
@@ -2916,8 +2923,10 @@ video {
       if (!pick) return;
       show(false); // 고르면 여섯 가지 칸은 사라진다
       if (pick === root.dataset.color) return;
-      try { (matchMedia('(max-width: 1023px)').matches ? sessionStorage : localStorage).setItem('color3', pick); } catch (err) {}
-      if (pick === '6') location.replace('original.html');
+      const phone = matchMedia('(max-width: 1023px)').matches;
+      // 휴대폰에서 원안(6번)으로 갈 때는 보던 색을 기억한다. 그래야 돌아올 때 그 색이 나온다
+      try { (phone ? sessionStorage : localStorage).setItem('color3', phone && pick === '6' ? root.dataset.color : pick); } catch (err) {}
+      if (pick === '6') { if (phone) { history.replaceState({ ...history.state, y: scrollY }, ''); try { sessionStorage.setItem('came', '1'); } catch (err) {} location.href = 'original.html'; } else location.replace('original.html'); }
       else if (root.dataset.color === '6') location.replace(`index.html?c=${pick}`);
       else { root.dataset.color = pick; mark(); }
     });
@@ -2925,6 +2934,40 @@ video {
     show(false);
     if (location.search) try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (err) {}
   })();
-  </script>
+  
+  (() => {
+    // 새 틀에서 왔으면 보던 자리로 돌아가고, 주소로 바로 열었으면 새 틀의 첫 화면을 연다
+    const leave = () => {
+      let came;
+      try { came = sessionStorage.getItem('came'); sessionStorage.removeItem('came'); } catch (err) {}
+      if (!came) return location.replace('index.html');
+      history.back();
+      setTimeout(() => location.replace('index.html'), 700);
+    };
+    document.getElementById('toNew').addEventListener('click', leave);
+    let from = null;
+    document.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      const busy = e.touches.length > 1 || !matchMedia('(max-width: 1023px)').matches || e.target.closest('.gallery-strip, #colors, input, select, textarea')
+        || !document.getElementById('detail').hidden || ['quoteModal', 'photoView'].some((id) => !document.getElementById(id).classList.contains('hidden'));
+      from = busy ? null : { x: t.clientX, y: t.clientY, at: Date.now() };
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!from) return;
+      const dx = e.touches[0].clientX - from.x, dy = Math.abs(e.touches[0].clientY - from.y);
+      if (!from.on) {
+        if (Math.max(Math.abs(dx), dy) < 3) return;
+        if (Math.abs(dx) <= dy) { from = null; return; }
+        from.on = true;
+      }
+      if (e.cancelable) e.preventDefault(); // 첫 화면의 사진이 넘어가지 않게 한다
+    }, { capture: true, passive: false });
+    document.addEventListener('touchend', (e) => {
+      if (from?.on && Math.abs(from.x - e.changedTouches[0].clientX) > (Date.now() - from.at < 300 ? 35 : 70)) leave();
+      from = null;
+    }, { capture: true });
+    document.addEventListener('touchcancel', () => { from = null; }, { capture: true });
+  })();
+</script>
 </body>
 </html>
