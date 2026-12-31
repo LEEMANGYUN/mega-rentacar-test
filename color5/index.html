@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>메가렌터카 한장씩 보기</title>
-  <meta property="og:title" content="메가렌터카 한장씩 보기" />
+<title>메가렌터카 눌러 보기</title>
+  <meta property="og:title" content="메가렌터카 눌러 보기" />
   <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/pages.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pages.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pages.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
 <script>
   // 휴대폰에서는 우리 원안(6번)이 먼저 나온다. 고른 색은 PC에서는 계속, 휴대폰에서는 창을 닫을 때까지 기억한다
   (() => {
@@ -366,16 +366,26 @@
     .sky i { top: 10px; right: 14px; width: 28px; height: 28px; box-shadow: 0 0 0 5px rgba(255, 255, 255, .28); }
     .home { padding: 12px var(--g) 0; position: relative; }
     .home h2 { margin: 0 0 6px; font-size: 1.06rem; font-weight: 700; letter-spacing: -.02em; }
-    .home h2:not(:first-child) { margin-top: 13px; }
+    /* 위: 고른 것의 내용. 여섯 가지를 같은 자리에 겹쳐 두고 고른 것만 보여서, 바꿔도 아래 단추가 움직이지 않는다 */
+    .home-top { display: grid; }
+    .home-top > * { grid-area: 1 / 1; min-width: 0; }
+    .home-top > :not(.on) { visibility: hidden; }
+    .home-one { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .home-one i { position: relative; flex: 1; min-height: 100px; }
+    .home-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .home-one p { padding: 9px 13px 0; font-size: .96rem; line-height: 1.4; }
+    .home-one button { min-height: 44px; margin: 9px 13px 12px; border-radius: 12px; background: var(--main); font-size: 1rem; font-weight: 600; color: var(--on-main); }
     .home h2 small { margin-left: 5px; font-size: .88rem; font-weight: 500; color: var(--soft); }
     .home-vip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .home-vip button { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-align: left; }
-    .home-vip img { display: block; width: 100%; height: 68px; object-fit: cover; }
+    .home-vip img { display: block; width: 100%; height: 76px; object-fit: cover; }
     .home-vip span { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 3px 11px; font-size: 1rem; font-weight: 600; letter-spacing: -.03em; }
     .home svg { flex: none; width: 23px; height: 23px; color: var(--point); }
-    .home-rent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .home-rent { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .home-rent button { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 68px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: .98rem; font-weight: 600; letter-spacing: -.03em; }
-    .home-more { margin-top: 20px; border-top: 1px solid var(--line); }
+    .home-rent button[aria-pressed=true] { background: var(--main); border-color: var(--main); color: var(--on-main); }
+    .home-rent button[aria-pressed=true] svg { color: var(--main-point); }
+    .home-more { margin-top: 16px; border-top: 1px solid var(--line); }
     .home-more button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 500; }
     .home-more button::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--point); border-width: 2px 2px 0 0; transform: rotate(45deg); }
     footer { margin-top: 28px; }
@@ -394,6 +404,14 @@
     .nine { margin-top: 0; gap: 8px; }
     .nine button { min-height: 92px; font-size: .96rem; }
     .nine svg { width: 28px; height: 28px; }
+  }
+  /* 세로가 짧은 휴대폰: 고르는 단추 두 줄이 아래 막대에 가리지 않게 낮춘다 */
+  @media (max-width: 1023px) and (max-height: 700px) {
+    :root:not([data-color="4"]) .hero-text { padding: 7px var(--g) 56px; }
+    .home-vip img { height: 54px; }
+    .home-one i { min-height: 70px; }
+    .home-rent { margin-top: 10px; padding-top: 10px; }
+    .home-rent button { min-height: 58px; gap: 2px; }
   }
   @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { main.in, main.out { animation: none; } }
 
@@ -469,11 +487,10 @@
     </section>
 
     <div class="home mob" id="home">
-      <h2>의전·행사 <small>기사님과 함께</small></h2>
-      <div class="home-vip" id="homeVip"></div>
-      <h2>렌트 <small>필요한 만큼 빌리기</small></h2>
-      <div class="home-rent" id="homeRent"></div>
-      <div class="home-more"><button type="button" data-go="promise">메가렌터카의 약속</button><button type="button" data-go="story">운행 이야기</button><button type="button" data-go="faq">자주 묻는 질문</button></div>
+      <h2 id="homeTitle" aria-live="polite"></h2>
+      <div class="home-top" id="homeTop"></div>
+      <div class="home-rent" id="homeRent" role="group" aria-label="렌트 종류 고르기"></div>
+      <div class="home-more"><button type="button" data-go="cars">차 보기</button><button type="button" data-go="promise">메가렌터카의 약속</button><button type="button" data-go="story">운행 이야기</button><button type="button" data-go="faq">자주 묻는 질문</button></div>
     </div>
 
     <section class="sec" id="day">
@@ -669,11 +686,21 @@
   let kind = 'golf';
   let vipKind = 'golf'; // 의전에서 마지막에 고른 것
   $('kinds').innerHTML = Object.entries(types).map(([id, name]) => `<button type="button" data-type="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[id]}</svg>${name}</button>`).join('');
-  $('nine').innerHTML = Object.entries(kinds).map(([id, k]) => `<button type="button" data-pick="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[id]}</svg>${k.name || types[id]}</button>`).join('');
+  $('nine').innerHTML = ['golf', 'wedding', 'airport', 'vipcorp', 'day', 'month', 'long', 'corp', 'accident'].map(id => [id, kinds[id]]).map(([id, k]) => `<button type="button" data-pick="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[id]}</svg>${k.name || types[id]}</button>`).join('');
   const pic = (id) => $('nine').querySelector(`[data-pick=${id}] svg`).outerHTML;
-  $('homeVip').innerHTML = Object.entries(kinds).filter(([, k]) => k.type === 'vip').map(([id, k]) => `<button type="button" data-open="${id}"><img src="${src(k.photo)}" alt="" /><span>${pic(id)}${k.name}</span></button>`).join('');
-  $('homeRent').innerHTML = Object.keys(types).filter(id => id !== 'vip').map(id => `<button type="button" data-open="${id}">${pic(id)}${types[id]}</button>`).join('')
-    + `<button type="button" data-go="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></svg>차 보기</button>`;
+  // 휴대폰 첫 화면: 아래 단추 여섯 개를 누르면 위의 내용이 바뀐다
+  const tabs = ['vip', 'day', 'month', 'long', 'corp', 'accident'];
+  let tab = 'vip';
+  $('homeTop').innerHTML = '<div class="home-vip" data-top="vip">' + Object.entries(kinds).filter(([, k]) => k.type === 'vip').map(([id, k]) => `<button type="button" data-open="${id}"><img src="${src(k.photo)}" alt="" /><span>${pic(id)}${k.name}</span></button>`).join('') + '</div>'
+    + tabs.slice(1).map(id => `<div class="home-one" data-top="${id}"><i><img src="${src(kinds[id].photo)}" alt="" /></i><p>${kinds[id].sub}</p><button type="button" data-open="${id}">자세히 보기</button></div>`).join('');
+  $('homeRent').innerHTML = tabs.map(id => `<button type="button" data-tab="${id}">${pic(id === 'vip' ? 'vipcorp' : id)}${types[id]}</button>`).join('');
+  function showTab(id) {
+    tab = id;
+    $('homeTitle').innerHTML = id === 'vip' ? '의전·행사 <small>기사님과 함께</small>' : kinds[id].long;
+    document.querySelectorAll('[data-top]').forEach(d => d.classList.toggle('on', d.dataset.top === id));
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === id));
+  }
+  showTab('vip');
   $('subs').lastElementChild.innerHTML = Object.entries(kinds).filter(([, k]) => k.type === 'vip').map(([id, k]) => `<button type="button" data-kind="${id}">${k.name}</button>`).join('');
   $('wantCar').innerHTML = '<option>추천해 주세요</option>' + Object.values(cars).map(c => `<option>${c.name}</option>`).join('');
   const now = new Date();
@@ -755,7 +782,9 @@
   const pickKind = (id) => { chosen = true; choose(id); };
   $('home').addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (b.dataset.open) { pickKind(b.dataset.open); go('kind'); }
+    if (!b) return;
+    if (b.dataset.tab) showTab(b.dataset.tab);
+    else if (b.dataset.open) { pickKind(b.dataset.open); go('kind'); }
     else { if (b.dataset.go === 'cars') { chosen = false; } go(b.dataset.go); }
   });
   $('pageBack').addEventListener('click', () => history.back());
@@ -786,7 +815,7 @@
   $('next').addEventListener('click', () => { if (!pc.matches) return go('who'); step(2); toBook(); $('who').focus({ preventScroll: true }); });
   $('prev').addEventListener('click', () => { if (!pc.matches) return history.back(); step(1); toBook(); });
   $('edit').addEventListener('click', () => step(2));
-  $('ask').addEventListener('click', () => { if (document.body.dataset.view === 'home') chosen = false; toBook(); });
+  $('ask').addEventListener('click', () => { if (!wide.matches && document.body.dataset.view === 'home') { chosen = tab !== 'vip'; if (chosen) choose(tab); } toBook(); });
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if ($('step2').hidden) { $('next').click(); return; }
