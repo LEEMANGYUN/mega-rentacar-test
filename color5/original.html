@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>메가렌터카 눌러 보기</title>
-  <meta property="og:title" content="메가렌터카 눌러 보기" />
+  <title>메가렌터카 색상 고르기</title>
+  <meta property="og:title" content="메가렌터카 색상 고르기" />
   <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/tap.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/pick.png" />
 
   <!-- 정식 공개할 때 아래 noindex 줄을 지워야 검색에 나옵니다 -->
   <meta name="robots" content="noindex" />
@@ -2901,7 +2901,6 @@ video {
     const root = document.documentElement;
     const box = document.getElementById('colors');
     const opener = document.getElementById('colorOpen');
-    const query = new URLSearchParams(location.search);
     box.innerHTML = names.map((name, i) => `<button type="button" data-color="${i + 1}" aria-label="${i + 1}번 ${name}"><span class="mini"><i></i><i></i><i></i><i></i></span><b>${i + 1}</b><em>${name}</em></button>`).join('');
     const mark = () => [...box.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.color === root.dataset.color));
     const show = (on) => {
@@ -2914,14 +2913,16 @@ video {
     document.addEventListener('click', (e) => { if (box.classList.contains('on') && !box.contains(e.target) && !opener.contains(e.target)) show(false); }, true);
     box.addEventListener('click', (e) => {
       const pick = e.target.closest('button')?.dataset.color;
-      if (!pick || pick === root.dataset.color) return;
+      if (!pick) return;
+      show(false); // 고르면 여섯 가지 칸은 사라진다
+      if (pick === root.dataset.color) return;
       try { (matchMedia('(max-width: 1023px)').matches ? sessionStorage : localStorage).setItem('color3', pick); } catch (err) {}
-      if (pick === '6') location.replace('original.html?open');
-      else if (root.dataset.color === '6') location.replace(`index.html?c=${pick}&open`);
+      if (pick === '6') location.replace('original.html');
+      else if (root.dataset.color === '6') location.replace(`index.html?c=${pick}`);
       else { root.dataset.color = pick; mark(); }
     });
     mark();
-    show(query.has('open'));
+    show(false);
     if (location.search) try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (err) {}
   })();
   </script>
