@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>메가렌터카 쉬운 6가지</title>
-  <meta property="og:title" content="메가렌터카 쉬운 6가지" />
+<title>메가렌터카 한줄 고르기</title>
+  <meta property="og:title" content="메가렌터카 한줄 고르기" />
   <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/fold.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/fold.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/fold.png" />
 <script>
   // 휴대폰에서는 우리 원안(6번)이 먼저 나온다. 고른 색은 PC에서는 계속, 휴대폰에서는 창을 닫을 때까지 기억한다
   (() => {
@@ -83,11 +83,20 @@
   .kinds button[aria-pressed=true] { background: var(--main); color: var(--on-main); font-weight: 600; }
   .kinds button[aria-pressed=true] svg { color: var(--main-point); }
   .subs { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--tint); color: var(--on-tint); }
-  /* 휴대폰의 둘째 단계: 고르는 단추 대신 고른 내용만 한 줄로 */
-  .picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--tint); font-weight: 600; line-height: 1.35; color: var(--on-tint); }
-  .picked button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--card); font-size: .95rem; font-weight: 600; color: var(--card-ink); }
-  @media (max-width: 1023px) { .book.second :is(.kinds, .subs) { display: none; } }
-  @media (min-width: 1024px) { .picked { display: none; } }
+  /* 휴대폰: 렌트 종류를 한 줄로 접어 두고, 누르면 아홉 가지가 펼쳐졌다가 고르면 다시 접힌다 */
+  .picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 60px; padding: 8px 10px 8px 14px; border-radius: 14px; background: var(--tint); text-align: left; line-height: 1.3; color: var(--on-tint); }
+  .picked small { display: block; font-size: .85rem; font-weight: 500; }
+  .picked strong { font-size: 1.1rem; font-weight: 700; }
+  .picked em { flex: none; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 11px; background: var(--main); font-size: .95rem; font-style: normal; font-weight: 600; color: var(--on-main); }
+  .picked em::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .picked[aria-expanded=true] em::after { margin-top: 4px; transform: rotate(225deg); }
+  .nine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .nine button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 68px; padding: 6px 0; border: 1px solid var(--card-line); border-radius: 13px; font-size: .9rem; font-weight: 500; letter-spacing: -.04em; line-height: 1.2; }
+  .nine svg { width: 24px; height: 24px; color: var(--card-point); }
+  .nine button[aria-pressed=true] { background: var(--main); border-color: var(--main); font-weight: 600; color: var(--on-main); }
+  .nine button[aria-pressed=true] svg { color: var(--main-point); }
+  @media (max-width: 1023px) { .kinds, .subs { display: none; } }
+  @media (min-width: 1024px) { .picked, .nine { display: none; } }
   .subs p { margin-bottom: 8px; font-size: .95rem; font-weight: 600; }
   .subs div { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .subs button { min-height: 46px; padding: 6px 8px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--card); font-size: .95rem; font-weight: 500; letter-spacing: -.02em; color: var(--card-ink); }
@@ -364,9 +373,10 @@
         <p>고르시면 맞는 내용과 차를 바로 보여 드립니다.</p>
       </div>
       <div class="book" id="book">
+        <button type="button" class="picked" id="picked" aria-expanded="false" aria-controls="nine"><span><small>렌트 종류</small><strong></strong></span><em>바꾸기</em></button>
+        <div class="nine" id="nine" role="group" aria-label="렌트 종류 고르기" hidden></div>
         <div class="kinds" id="kinds" role="group" aria-label="렌트 종류 고르기"></div>
         <div class="subs" id="subs"><p>어떤 의전인가요?</p><div role="group" aria-label="의전 종류 고르기"></div></div>
-        <div class="picked" id="picked" hidden><p></p><button type="button" id="rechoose">바꾸기</button></div>
         <form id="form">
           <div id="step1">
             <div class="fields" id="fields"></div>
@@ -569,6 +579,10 @@
   };
   const icon = {
     vip: '<path d="M4 9l4 3 4-6 4 6 4-3-1.500 9h-13z"/>',
+    vipcorp: '<path d="M4 9l4 3 4-6 4 6 4-3-1.500 9h-13z"/>',
+    golf: '<path d="M10 17V3l8 3.500-8 3.500"/><path d="M4 18.500c2-1.300 10-1.300 12 0"/><circle cx="18.500" cy="18.500" r="1.800"/>',
+    wedding: '<circle cx="8.500" cy="14.500" r="5"/><circle cx="15.500" cy="14.500" r="5"/><path d="M6.500 5h4l-2 3z"/>',
+    airport: '<path d="M12 3c1 0 1.500 1 1.500 2.500V9l7 4.500v2l-7-2V18l2 1.500V21L12 20l-3.500 1v-1.500l2-1.500v-4.500l-7 2v-2l7-4.500V5.500C10.500 4 11 3 12 3z"/>',
     corp: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
     day: '<path d="M4 16v-3l2-6h12l2 6v3zM4 13h16"/><path d="M6 16v2.500M18 16v2.500"/>',
     month: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
@@ -582,6 +596,7 @@
   let kind = 'golf';
   let vipKind = 'golf'; // 의전에서 마지막에 고른 것
   $('kinds').innerHTML = Object.entries(types).map(([id, name]) => `<button type="button" data-type="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[id]}</svg>${name}</button>`).join('');
+  $('nine').innerHTML = Object.entries(kinds).map(([id, k]) => `<button type="button" data-pick="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[id]}</svg>${k.name || types[id]}</button>`).join('');
   $('subs').lastElementChild.innerHTML = Object.entries(kinds).filter(([, k]) => k.type === 'vip').map(([id, k]) => `<button type="button" data-kind="${id}">${k.name}</button>`).join('');
   $('wantCar').innerHTML = '<option>추천해 주세요</option>' + Object.values(cars).map(c => `<option>${c.name}</option>`).join('');
   const now = new Date();
@@ -601,6 +616,8 @@
     if (k.type === 'vip') vipKind = id;
     document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === k.type));
     document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === id));
+    document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
+    unfold(false);
     $('subs').hidden = k.type !== 'vip';
     $('heroPhoto').src = src(k.photo);
     $('fields').innerHTML = k.form.map(([label, type, more, half], i) => `<div class="f ${half ? (type === 'date' || type === 'time' ? 'stack' : '') : 'wide'}"><label for="a${i}">${label}</label>`
@@ -629,6 +646,9 @@
     step(1);
   }
   $('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) choose(b.dataset.type === 'vip' ? vipKind : b.dataset.type); });
+  const unfold = (on) => { $('nine').hidden = !on; $('picked').setAttribute('aria-expanded', on); };
+  $('picked').addEventListener('click', () => unfold($('nine').hidden));
+  $('nine').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) choose(b.dataset.pick); });
   $('subs').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) choose(b.dataset.kind); });
 
   // 2. 견적: 일정을 먼저 묻고, 그다음 이름과 연락처. 휴대폰은 문자 창, PC는 복사해서 카톡
@@ -637,13 +657,8 @@
     $('form').hidden = s === 3;
     $('step1').hidden = s !== 1;
     $('step2').hidden = s !== 2;
-    $('book').classList.toggle('second', s === 2);
-    $('picked').hidden = s !== 2;
-    if (s === 2) {
-      const day = kinds[kind].form.findIndex(f => f[1] === 'date');
-      const date = day < 0 ? '' : $(`a${day}`).value;
-      $('picked').firstElementChild.textContent = (kinds[kind].type === 'vip' ? `의전·행사 · ${kinds[kind].name}` : kinds[kind].long) + (date && ` · ${date.replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1월 $2일')}`);
-    }
+    $('picked').querySelector('strong').textContent = kinds[kind].name || types[kind];
+    $('picked').hidden = s === 3;
     $('done').hidden = s !== 3;
     $('send').textContent = pc.matches ? '카톡으로 견적 요청하기' : '문자로 견적 요청하기';
     $('sendHint').textContent = pc.matches ? '누르면 적은 내용이 복사됩니다. 요금은 확인한 뒤 안내해 드립니다.' : '누르면 적은 내용이 담긴 문자 창이 열립니다. 문자 창에서 보내기를 한 번 더 눌러 주세요.';
@@ -657,7 +672,7 @@
       $('memo').value.trim() && `더 알려 주실 것: ${$('memo').value.trim()}`].filter(Boolean).join('\n');
   }
   $('next').addEventListener('click', () => { step(2); toBook(); $('who').focus({ preventScroll: true }); });
-  ['prev', 'rechoose'].forEach(b => $(b).addEventListener('click', () => { step(1); toBook(); }));
+  $('prev').addEventListener('click', () => { step(1); toBook(); });
   $('edit').addEventListener('click', () => step(2));
   $('ask').addEventListener('click', toBook);
   $('form').addEventListener('submit', async (e) => {
