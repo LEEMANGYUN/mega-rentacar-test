@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>메가렌터카 6가지</title>
-  <meta property="og:title" content="메가렌터카 6가지" />
+<title>메가렌터카 쉬운 6가지</title>
+  <meta property="og:title" content="메가렌터카 쉬운 6가지" />
   <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/easy6.png" />
 <script>
   // 휴대폰에서는 우리 원안(6번)이 먼저 나온다. 고른 색은 PC에서는 계속, 휴대폰에서는 창을 닫을 때까지 기억한다
   (() => {
@@ -58,7 +58,7 @@
   .color-open { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid var(--badge); border-radius: 99px; background: var(--main); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--on-main); cursor: pointer; }
   .color-open::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .color-open[aria-expanded=true]::after { margin-top: 4px; transform: rotate(225deg); }
-  .colors { position: fixed; top: 58px; right: 0; left: 0; z-index: 41; display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; background: var(--top); border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(0, 0, 0, .25); color: var(--on-top); }
+  .colors { position: fixed; top: var(--under, 58px); right: 0; left: 0; z-index: 41; display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; background: var(--top); border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(0, 0, 0, .25); color: var(--on-top); }
   .colors.on { display: grid; }
   .colors button { display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 66px; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); cursor: pointer; }
   .colors button[aria-pressed=true] { outline: 3px solid var(--badge); }
@@ -83,21 +83,26 @@
   .kinds button[aria-pressed=true] { background: var(--main); color: var(--on-main); font-weight: 600; }
   .kinds button[aria-pressed=true] svg { color: var(--main-point); }
   .subs { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--tint); color: var(--on-tint); }
-  .subs p { margin-bottom: 8px; font-size: .88rem; font-weight: 600; }
+  /* 휴대폰의 둘째 단계: 고르는 단추 대신 고른 내용만 한 줄로 */
+  .picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--tint); font-weight: 600; line-height: 1.35; color: var(--on-tint); }
+  .picked button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--card); font-size: .95rem; font-weight: 600; color: var(--card-ink); }
+  @media (max-width: 1023px) { .book.second :is(.kinds, .subs) { display: none; } }
+  @media (min-width: 1024px) { .picked { display: none; } }
+  .subs p { margin-bottom: 8px; font-size: .95rem; font-weight: 600; }
   .subs div { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .subs button { min-height: 46px; padding: 6px 8px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--card); font-size: .95rem; font-weight: 500; letter-spacing: -.02em; color: var(--card-ink); }
   .subs button[aria-pressed=true] { background: var(--main); border-color: var(--main-point); font-weight: 600; color: var(--on-main); }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--card-line); }
   .f { min-width: 0; }
   .f.wide { grid-column: 1 / -1; }
-  .f label { display: block; margin-bottom: 3px; font-size: .82rem; font-weight: 600; color: var(--card-label); }
+  .f label { display: block; margin-bottom: 3px; font-size: .95rem; font-weight: 600; color: var(--card-label); }
   .f :is(input, select, textarea) { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 9px 11px; border: 1px solid var(--card-line); border-radius: 11px; background: #fff; font-size: 1rem; color: var(--card-ink); }
   .f textarea { resize: none; }
   .f ::placeholder { color: #76767A; }
   .f :is(input, select, textarea):focus { outline: 2px solid var(--point); outline-offset: 0; }
   .go { width: 100%; min-height: 54px; margin-top: 12px; border-radius: 13px; background: var(--main); font-size: 1.06rem; font-weight: 600; color: var(--on-main); }
   .go:hover { background: var(--main2); }
-  .book .hint { margin-top: 9px; font-size: .84rem; color: var(--card-label); }
+  .book .hint { margin-top: 9px; font-size: .92rem; color: var(--card-label); }
   .book :focus-visible { outline-color: var(--card-point); }
   .done { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--card-line); }
   .done h2 { font-size: 1.15rem; }
@@ -115,6 +120,7 @@
   .hero-text :is(h1, p) { position: relative; z-index: 1; }
   :root:not([data-color="4"]) .sky { display: block; }
   .sky i { position: absolute; top: 12px; right: 14px; width: 48px; height: 48px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 9px rgba(255, 255, 255, .28), 0 0 0 20px rgba(255, 255, 255, .16); }
+  @media (max-width: 389px) { .sky i { top: 8px; right: 8px; width: 28px; height: 28px; box-shadow: 0 0 0 5px rgba(255, 255, 255, .28); } }
   .sky .cloud { position: absolute; width: 74px; height: 30px; fill: #fff; opacity: .92; overflow: visible; }
   .sky .c1 { bottom: 84px; left: 6%; }
   .sky .c2 { right: 5%; bottom: 92px; width: 52px; }
@@ -152,7 +158,7 @@
   .car strong { display: block; font-size: 1.06rem; line-height: 1.35; }
   .car .fit { display: inline-block; margin-bottom: 4px; padding: 1px 9px; border-radius: 99px; background: var(--badge); font-size: .75rem; font-weight: 600; color: var(--on-badge); }
   .car .for { display: block; font-size: .87rem; color: var(--soft); }
-  .spec { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: .84rem; color: var(--point); }
+  .spec { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: .95rem; color: var(--point); }
 
   .story { display: grid; gap: 12px; }
   .story li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 10px; border: 1px dashed var(--line); border-radius: 18px; }
@@ -360,6 +366,7 @@
       <div class="book" id="book">
         <div class="kinds" id="kinds" role="group" aria-label="렌트 종류 고르기"></div>
         <div class="subs" id="subs"><p>어떤 의전인가요?</p><div role="group" aria-label="의전 종류 고르기"></div></div>
+        <div class="picked" id="picked" hidden><p></p><button type="button" id="rechoose">바꾸기</button></div>
         <form id="form">
           <div id="step1">
             <div class="fields" id="fields"></div>
@@ -580,7 +587,15 @@
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const spec = (c) => `<span class="spec"><span>인원 ${c.people || '○명'}</span><span>짐 ${c.bags || '○개'}</span><span>요금 상담 후 안내</span></span>`;
+  // 종류를 바꿔도 적은 내용을 지킨다. 이름이 같은 칸과 첫 날짜를 옮겨 준다
+  const wrote = {};
+  const spots = () => {
+    const form = kinds[kind].form;
+    const day = form.findIndex(f => f[1] === 'date');
+    return form.map(([label], i) => [$(`a${i}`), i === day ? '첫 날짜' : label]).filter(([el]) => el);
+  };
   function choose(id) {
+    if (kinds[kind]) spots().forEach(([el, name]) => { wrote[name] = el.value; });
     kind = id;
     const k = kinds[id];
     if (k.type === 'vip') vipKind = id;
@@ -591,6 +606,10 @@
     $('fields').innerHTML = k.form.map(([label, type, more, half], i) => `<div class="f ${half ? (type === 'date' || type === 'time' ? 'stack' : '') : 'wide'}"><label for="a${i}">${label}</label>`
       + (type === 'select' ? `<select id="a${i}"><option value="">고르기</option>${more.map(o => `<option>${o}</option>`).join('')}</select>`
         : `<input id="a${i}" type="${type}" ${type === 'date' ? `min="${today}"` : ''} placeholder="${more || ''}" />`) + '</div>').join('');
+    spots().forEach(([el, name]) => {
+      const v = wrote[name];
+      if (v && (el.tagName !== 'SELECT' || [...el.options].some(o => o.value === v))) el.value = v;
+    });
     $('dayTitle').innerHTML = k.day ? `${k.long}, 이런 하루가 됩니다 <span class="sample">예시</span>` : k.title || `${k.long}, 이렇게 진행됩니다`;
     $('daySub').textContent = k.sub;
     $('dayList').innerHTML = k.day ? k.day.map(([t, w]) => `<li><b>${t}</b><span>${w}</span></li>`).join('') : k.steps.map((s, i) => `<li><b>${i + 1}단계</b><span>${s}</span></li>`).join('');
@@ -618,6 +637,13 @@
     $('form').hidden = s === 3;
     $('step1').hidden = s !== 1;
     $('step2').hidden = s !== 2;
+    $('book').classList.toggle('second', s === 2);
+    $('picked').hidden = s !== 2;
+    if (s === 2) {
+      const day = kinds[kind].form.findIndex(f => f[1] === 'date');
+      const date = day < 0 ? '' : $(`a${day}`).value;
+      $('picked').firstElementChild.textContent = (kinds[kind].type === 'vip' ? `의전·행사 · ${kinds[kind].name}` : kinds[kind].long) + (date && ` · ${date.replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1월 $2일')}`);
+    }
     $('done').hidden = s !== 3;
     $('send').textContent = pc.matches ? '카톡으로 견적 요청하기' : '문자로 견적 요청하기';
     $('sendHint').textContent = pc.matches ? '누르면 적은 내용이 복사됩니다. 요금은 확인한 뒤 안내해 드립니다.' : '누르면 적은 내용이 담긴 문자 창이 열립니다. 문자 창에서 보내기를 한 번 더 눌러 주세요.';
@@ -631,7 +657,7 @@
       $('memo').value.trim() && `더 알려 주실 것: ${$('memo').value.trim()}`].filter(Boolean).join('\n');
   }
   $('next').addEventListener('click', () => { step(2); toBook(); $('who').focus({ preventScroll: true }); });
-  $('prev').addEventListener('click', () => { step(1); toBook(); });
+  ['prev', 'rechoose'].forEach(b => $(b).addEventListener('click', () => { step(1); toBook(); }));
   $('edit').addEventListener('click', () => step(2));
   $('ask').addEventListener('click', toBook);
   $('form').addEventListener('submit', async (e) => {
@@ -764,8 +790,14 @@
     const query = new URLSearchParams(location.search);
     box.innerHTML = names.map((name, i) => `<button type="button" data-color="${i + 1}" aria-label="${i + 1}번 ${name}"><span class="mini"><i></i><i></i><i></i><i></i></span><b>${i + 1}</b><em>${name}</em></button>`).join('');
     const mark = () => [...box.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.color === root.dataset.color));
-    const show = (on) => { box.classList.toggle('on', on); opener.setAttribute('aria-expanded', on); };
+    const show = (on) => {
+      box.style.setProperty('--under', `${opener.closest('header').offsetHeight}px`);
+      box.classList.toggle('on', on);
+      opener.setAttribute('aria-expanded', on);
+    };
     opener.addEventListener('click', () => show(!box.classList.contains('on')));
+    // 번호 줄 바깥을 누르면 닫힌다
+    document.addEventListener('click', (e) => { if (box.classList.contains('on') && !box.contains(e.target) && !opener.contains(e.target)) show(false); }, true);
     box.addEventListener('click', (e) => {
       const pick = e.target.closest('button')?.dataset.color;
       if (!pick || pick === root.dataset.color) return;
