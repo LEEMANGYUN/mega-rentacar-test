@@ -4,19 +4,30 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>메가렌터카 새 틀 5색</title>
-  <meta property="og:title" content="메가렌터카 새 틀 5색" />
-  <meta property="og:description" content="다섯 가지 색상 고르기" />
+<title>메가렌터카 6가지</title>
+  <meta property="og:title" content="메가렌터카 6가지" />
+  <meta property="og:description" content="원안과 새 틀 다섯 색을 바꿔 보기" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leemangyun.github.io/mega-rentacar-test/color5/" />
-  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/color5.png" />
-  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color5.png" />
-  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color5.png" />
+  <meta property="og:image" content="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
+  <link rel="icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
+  <link rel="apple-touch-icon" href="https://leemangyun.github.io/mega-rentacar-test/icons/color6.png" />
+<script>
+  // 휴대폰에서는 우리 원안(6번)이 먼저 나온다. 고른 색은 PC에서는 계속, 휴대폰에서는 창을 닫을 때까지 기억한다
+  (() => {
+    const phone = matchMedia('(max-width: 1023px)').matches;
+    let pick = new URLSearchParams(location.search).get('c');
+    try { pick = pick || (phone ? sessionStorage : localStorage).getItem('color3'); } catch (e) {}
+    pick = /^[1-6]$/.test(pick) ? pick : phone ? '6' : '1';
+    if (pick === '6') location.replace('original.html');
+    else document.documentElement.dataset.color = pick;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  /* [수정 포인트] 색상 다섯 벌. html의 data-color로 고른다
+  /* [수정 포인트] 색상 다섯 벌과 원안(6번)의 견본 색. html의 data-color로 고른다
      bg 바탕 / panel 상자 / text 글자 / point 강조 글자 / badge 작은 표시와 견적 단추 / main 큰 단추 / tint 안내 상자 / card 견적 칸 / top 맨 위와 아래 */
   :root { --g: 18px; }
   [data-color="1"] { --bg: #F0F9FF; --panel: #FFFFFF; --text: #10293B; --soft: #42596A; --line: #C6E3F3; --point: #006BA3; --badge: #FFC928; --on-badge: #2B2100; --main: #0074B3; --main2: #005D91; --on-main: #FFFFFF; --main-point: #FFE9A6; --tint: #FFF2BF; --on-tint: #10293B; --tint-point: #7A5200; --card: #FFFFFF; --card-ink: #10293B; --card-line: #B5D3E4; --card-label: #42596A; --card-point: #0074B3; --hover: #E6F5FD; --top: #FFFFFF; --on-top: #10293B; --top-point: #0074B3; --kakao: #3C1E1E; --sky1: #58C2F7; --sky2: #D9F2FF; --sun: #FFD43B; --hill1: #8FD694; --hill2: #5DBB6B; }
@@ -24,9 +35,10 @@
   [data-color="3"] { --bg: #FFF8F2; --panel: #FFFFFF; --text: #3A2024; --soft: #6B5155; --line: #F6D8CB; --point: #BF3049; --badge: #FFC24B; --on-badge: #331F00; --main: #CC3A52; --main2: #A92C42; --on-main: #FFFFFF; --main-point: #FFF0C2; --tint: #FFE5DC; --on-tint: #3A2024; --tint-point: #A92C42; --card: #FFFFFF; --card-ink: #3A2024; --card-line: #E8C9BE; --card-label: #6B5155; --card-point: #CC3A52; --hover: #FFF1EA; --top: #FFFFFF; --on-top: #3A2024; --top-point: #CC3A52; --kakao: #3C1E1E; --sky1: #FFBFA3; --sky2: #FFF1DC; --sun: #FFE066; --hill1: #FFB3C1; --hill2: #8CCB7E; }
   [data-color="4"] { --bg: #F5F5F5; --panel: #FFFFFF; --text: #111111; --soft: #535356; --line: #DCDCDE; --point: #984F38; --badge: #A85B42; --on-badge: #FFFFFF; --main: #111111; --main2: #333335; --on-main: #FFFFFF; --main-point: #E6AE9B; --tint: #F2E4DE; --on-tint: #111111; --tint-point: #8A4430; --card: #FFFFFF; --card-ink: #111111; --card-line: #CBCBCF; --card-label: #535356; --card-point: #984F38; --hover: #F1F1F1; --top: #111111; --on-top: #FFFFFF; --top-point: #E6AE9B; --kakao: #FEE500; }
   [data-color="5"] { --bg: #FFFBEA; --panel: #FFFFFF; --text: #35240F; --soft: #655339; --line: #F2E1AE; --point: #AC4500; --badge: #FFC928; --on-badge: #2B2100; --main: #C04C00; --main2: #9A3D00; --on-main: #FFFFFF; --main-point: #FFF0B3; --tint: #FFF0B8; --on-tint: #35240F; --tint-point: #964000; --card: #FFFFFF; --card-ink: #35240F; --card-line: #E3D09C; --card-label: #655339; --card-point: #C04C00; --hover: #FFF7DA; --top: #FFFFFF; --on-top: #35240F; --top-point: #C04C00; --kakao: #3C1E1E; --sky1: #FFD54A; --sky2: #FFF9DD; --sun: #FF9B21; --hill1: #C3E07A; --hill2: #8CC63F; }
+  [data-color="6"] { --bg: #0E1512; --text: #F4EFE4; --line: #4A4431; --badge: #C9A96A; --main: #C9A96A; --on-main: #14110C; --tint: #12352B; --top: #0B0E0C; --on-top: #E7D3A1; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   /* 글자 크기는 모두 rem. --t는 휴대폰의 큰 글자 설정에서 1.1배까지만 커지게 한다 */
-  html { font-size: calc(16px * var(--t, 1)); -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; scroll-padding-top: 136px; }
+  html { font-size: calc(16px * var(--t, 1)); -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; scroll-padding-top: 72px; }
   body { background: var(--bg); color: var(--text); font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; padding-bottom: 84px; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { background: none; border: 0; cursor: pointer; }
@@ -41,15 +53,19 @@
   .brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
   .brand b { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; line-height: 1; letter-spacing: .05em; color: var(--top-point); }
   .brand span { font-size: .8rem; font-weight: 500; }
-  /* 색상 고르기. 휴대폰과 좁은 창에서는 맨 위 막대 아래 한 줄, 넓은 PC에서는 오른쪽 옆의 작은 그림 */
-  .colors { position: sticky; top: 58px; z-index: 19; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 5px 6px; background: var(--top); border-bottom: 1px solid var(--line); color: var(--on-top); }
-  .colors button { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 0; min-height: 54px; border: 2px solid transparent; border-radius: 12px; }
-  .colors button[aria-pressed=true] { border-color: var(--badge); }
-  .colors b { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--main); font-size: 14px; line-height: 1; color: var(--on-main); }
-  .colors em { font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; white-space: nowrap; }
-  :root:not([data-color="4"]) .colors em { color: #222; }
-  :root[data-color="4"] .colors em { color: #fff; }
+  /* 색상고르기 시작 */
+  /* 휴대폰: 맨 위 "색상" 단추를 누르면 여섯 가지가 나오고 다시 누르면 들어간다. PC: 오른쪽 옆에 늘 보인다 */
+  .color-open { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid var(--badge); border-radius: 99px; background: var(--main); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--on-main); cursor: pointer; }
+  .color-open::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .color-open[aria-expanded=true]::after { margin-top: 4px; transform: rotate(225deg); }
+  .colors { position: fixed; top: 58px; right: 0; left: 0; z-index: 41; display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; background: var(--top); border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(0, 0, 0, .25); color: var(--on-top); }
+  .colors.on { display: grid; }
+  .colors button { display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 66px; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .colors button[aria-pressed=true] { outline: 3px solid var(--badge); }
+  .colors b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--main); font-size: 15px; line-height: 1; color: var(--on-main); }
+  .colors em { font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; white-space: nowrap; }
   .colors .mini { display: none; }
+  /* 색상고르기 끝 */
   .menu { display: none; }
 
   /* 맨 위: 사진 위에 물음, 그 아래 밝은 견적 카드 */
@@ -191,7 +207,7 @@
   .photo { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, .93); touch-action: none; }
   .photo img { width: auto; height: auto; max-width: 100%; max-height: 82vh; border-radius: 12px; }
   .photo p { position: absolute; inset: auto 0 26px; text-align: center; font-size: .9rem; color: #ddd; }
-  .toast { position: fixed; top: 136px; left: 50%; z-index: 60; width: min(92%, 400px); transform: translateX(-50%); padding: 13px 16px; border: 1px solid var(--main-point); border-radius: 13px; background: var(--main); color: var(--on-main); text-align: center; font-size: .94rem; }
+  .toast { position: fixed; top: 70px; left: 50%; z-index: 60; width: min(92%, 400px); transform: translateX(-50%); padding: 13px 16px; border: 1px solid var(--main-point); border-radius: 13px; background: var(--main); color: var(--on-main); text-align: center; font-size: .94rem; }
 
   @media (max-width: 345px) {
     .top { gap: 6px; }
@@ -261,8 +277,10 @@
     .sheet-in { width: 580px; margin-left: auto; border-left: 1px solid var(--line); }
     .sheet-top p, .photo p { display: none; }
   }
+  /* 색상고르기 PC 시작 */
   @media (min-width: 1024px) {
-    .colors { position: fixed; top: 88px; right: 8px; grid-template-columns: 1fr; gap: 9px; width: 90px; padding: 0; background: none; border: 0; }
+    .color-open { display: none; }
+    .colors, .colors.on { display: grid; top: 88px; right: 8px; left: auto; grid-template-columns: 1fr; gap: 9px; width: 90px; padding: 0; background: none; border: 0; box-shadow: none; }
     .colors::before { content: "색상 고르기"; font-size: 14px; font-weight: 700; text-align: center; color: var(--text); }
     .colors button { position: relative; display: block; justify-items: normal; align-content: normal; width: 100%; min-height: 0; padding: 0 0 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; color: var(--text); }
     .colors button[aria-pressed=true] { border-color: var(--badge); outline: 3px solid var(--badge); }
@@ -273,19 +291,24 @@
     .colors .mini i:nth-child(3) { background: var(--tint); }
     .colors .mini i:nth-child(4) { width: 60%; background: var(--badge); }
     .colors b { position: absolute; top: 2px; left: 5px; width: 21px; height: 21px; border: 0; background: none; font-size: 16px; color: var(--on-top); }
-    
-    :root .colors button em { display: block; margin-top: 5px; font-size: 13px; letter-spacing: 0; text-align: center; color: var(--text); }
+    .colors em { display: block; margin-top: 5px; font-size: 13px; letter-spacing: 0; text-align: center; color: var(--text); }
   }
   @media (min-width: 1500px) {
-    .colors { right: 18px; gap: 12px; width: 136px; }
+    .colors, .colors.on { right: 18px; gap: 12px; width: 136px; }
     .colors::before { font-size: 18px; }
     .colors .mini { gap: 7px; }
     .colors .mini i { height: 16px; }
     .colors .mini i:nth-child(1) { height: 32px; }
     .colors .mini i:nth-child(2) { height: 24px; }
     .colors b { top: 5px; left: 8px; font-size: 20px; }
-    :root .colors button em { font-size: 16px; }
+    .colors em { font-size: 16px; }
   }
+  @media (min-width: 1024px) and (max-height: 900px) {
+    .colors, .colors.on { top: 76px; gap: 7px; }
+    .colors .mini { gap: 4px; }
+    .colors .mini i:nth-child(n + 3) { display: none; }
+  }
+  /* 색상고르기 PC 끝 */
   /* 폭이 좁은 PC 창: 견적 칸을 줄이고 제목을 한 줄로 */
   @media (min-width: 1024px) and (max-width: 1339px) {
     .hero { grid-template-columns: 1fr 420px; gap: 28px; }
@@ -320,6 +343,7 @@
   <header class="top">
     <a class="brand" href="#top"><b>MEGA</b><span>메가렌터카</span></a>
     <nav class="menu" aria-label="주요 메뉴"><a href="#day">자세한 내용</a><a href="#cars">차 고르기</a><a href="#promise">약속</a><a href="#faq">자주 묻는 질문</a></nav>
+    <button class="color-open" id="colorOpen" type="button" aria-expanded="false" aria-controls="colors">색상</button>
   </header>
   <div class="colors" id="colors" role="group" aria-label="색상 고르기"></div>
 
@@ -730,22 +754,31 @@
     if (pull.stop && e.cancelable) e.preventDefault();
   }, { passive: false });
 
-  // 5. 색상 비교 단추. 색을 정하면 이 부분과 위의 단추를 지우고 html의 data-color만 남긴다
-  const colors = [['맑은 하늘', '맑은 하늘과 햇살'], ['봄 나들이', '봄 나들이 초록'], ['꽃 피는 날', '꽃과 노을빛'], ['검정·구리', '차분한 검정과 구리색'], ['햇살 노랑', '햇살 가득한 노랑과 주황']];
-  $('colors').innerHTML = colors.map(([short, name], i) => `<button type="button" data-color="${i + 1}" aria-label="색상 ${i + 1}번, ${name}"><span class="mini"><i></i><i></i><i></i><i></i></span><b>${i + 1}</b><em>${short}</em></button>`).join('');
-  function paint(i) {
-    document.documentElement.dataset.color = i;
-    [...$('colors').children].forEach((b, k) => b.setAttribute('aria-pressed', k + 1 === Number(i)));
-  }
-  const keep = (v) => { try { return v ? localStorage.setItem('color2', v) : localStorage.getItem('color2'); } catch (e) { return null; } };
-  $('colors').addEventListener('click', (e) => {
-    const i = e.target.closest('button')?.dataset.color;
-    if (!i) return;
-    paint(i);
-    keep(i);
-    toast(`색상 ${i}번: ${colors[i - 1][1]}`);
-  });
-  paint(colors[keep() - 1] ? keep() : 1);
+  // 색상고르기 시작
+  // 5. 색상 고르기. original.html(원안)에도 똑같이 들어간다(새틀_원안_붙이기.py). 색을 정하면 이 부분과 단추를 지운다
+  (() => {
+    const names = ['맑은 하늘', '봄 나들이', '꽃 피는 날', '검정·구리', '햇살 노랑', '우리 원안'];
+    const root = document.documentElement;
+    const box = document.getElementById('colors');
+    const opener = document.getElementById('colorOpen');
+    const query = new URLSearchParams(location.search);
+    box.innerHTML = names.map((name, i) => `<button type="button" data-color="${i + 1}" aria-label="${i + 1}번 ${name}"><span class="mini"><i></i><i></i><i></i><i></i></span><b>${i + 1}</b><em>${name}</em></button>`).join('');
+    const mark = () => [...box.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.color === root.dataset.color));
+    const show = (on) => { box.classList.toggle('on', on); opener.setAttribute('aria-expanded', on); };
+    opener.addEventListener('click', () => show(!box.classList.contains('on')));
+    box.addEventListener('click', (e) => {
+      const pick = e.target.closest('button')?.dataset.color;
+      if (!pick || pick === root.dataset.color) return;
+      try { (matchMedia('(max-width: 1023px)').matches ? sessionStorage : localStorage).setItem('color3', pick); } catch (err) {}
+      if (pick === '6') location.replace('original.html?open');
+      else if (root.dataset.color === '6') location.replace(`index.html?c=${pick}&open`);
+      else { root.dataset.color = pick; mark(); }
+    });
+    mark();
+    show(query.has('open'));
+    if (location.search) try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (err) {}
+  })();
+  // 색상고르기 끝
 
   choose('golf');
 </script>
